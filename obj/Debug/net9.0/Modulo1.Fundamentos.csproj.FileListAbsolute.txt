@@ -1,0 +1,14 @@
+C:\Users\marti\Modulo1.Fundamentos\bin\Debug\net9.0\Modulo1.Fundamentos.exe
+C:\Users\marti\Modulo1.Fundamentos\bin\Debug\net9.0\Modulo1.Fundamentos.deps.json
+C:\Users\marti\Modulo1.Fundamentos\bin\Debug\net9.0\Modulo1.Fundamentos.runtimeconfig.json
+C:\Users\marti\Modulo1.Fundamentos\bin\Debug\net9.0\Modulo1.Fundamentos.dll
+C:\Users\marti\Modulo1.Fundamentos\bin\Debug\net9.0\Modulo1.Fundamentos.pdb
+C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\Modulo1.Fundamentos.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\Modulo1.Fundamentos.AssemblyInfoInputs.cache
+C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\Modulo1.Fundamentos.AssemblyInfo.cs
+C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\Modulo1.Fundamentos.csproj.CoreCompileInputs.cache
+C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\Modulo1.Fundamentos.dll
+C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\refint\Modulo1.Fundamentos.dll
+C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\Modulo1.Fundamentos.pdb
+C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\Modulo1.Fundamentos.genruntimeconfig.cache
+C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\ref\Modulo1.Fundamentos.dll
