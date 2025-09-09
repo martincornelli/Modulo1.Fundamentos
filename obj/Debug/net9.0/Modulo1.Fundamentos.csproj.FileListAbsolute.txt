@@ -12,3 +12,7 @@ C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\refint\Modulo1.Fundamentos.d
 C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\Modulo1.Fundamentos.pdb
 C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\Modulo1.Fundamentos.genruntimeconfig.cache
 C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\ref\Modulo1.Fundamentos.dll
+C:\Users\marti\Modulo1.Fundamentos\bin\Debug\net9.0\Newtonsoft.Json.dll
+C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\Modulo1.Fundamentos.csproj.AssemblyReference.cache
+C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\Modulo1.Fundamentos.sourcelink.json
+C:\Users\marti\Modulo1.Fundamentos\obj\Debug\net9.0\Modulo1..48FFF65C.Up2Date
