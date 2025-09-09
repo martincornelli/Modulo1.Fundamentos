@@ -1,59 +1,119 @@
-﻿// Sistema_De_Integraciones (El nombre de nuestro "universo" de código)
+﻿// Sistema_De_Integraciones
 namespace Sistema_De_Integraciones;
 
-// Estas son herramientas que necesitamos prestadas de .NET.
-// using System; -> Nos da Console.WriteLine, entre miles de cosas más.
-// using System.Net.Http; -> Nos dará el HttpClient (para APIs) más adelante.
+// Importamos las herramientas necesarias
 using System;
 using System.Net.Http;
+using System.Collections.Generic; // Necesario para List<T> y Dictionary<,>
+using Newtonsoft.Json; // Necesario para JsonConvert
 
-// Esta es nuestra clase principal. El punto de entrada del programa.
-// La llamamos "Program" por convención.
+// --- 1. DEFINICIÓN DE CLASES ---
+// Creamos clases para modelar nuestros datos.
+// Esto es como crear un "molde" para la información.
+
+// Modela un producto individual dentro de una orden
+public class ItemDeOrden
+{
+    public string Sku { get; set; } // = PROD-789XYZ
+    public int Cantidad { get; set; } // = 3
+    public decimal PrecioUnitario { get; set; } // = 29.99m
+}
+
+// Modela la orden completa
+public class Orden
+{
+    public string Id { get; set; } // = ORD-12345-SHP
+    public string Canal { get; set; } // = "shopify", "amazon", "mercadolibre"
+    public List<ItemDeOrden> Items { get; set; } // Una lista de ítems!
+    public bool EstaPagada { get; set; } // = true
+
+    // Un método para calcular el total de la orden
+    public decimal CalcularTotal()
+    {
+        decimal total = 0;
+        foreach (var item in Items)
+        {
+            total += item.Cantidad * item.PrecioUnitario;
+        }
+        return total;
+    }
+}
+
+// Esta es nuestra clase principal con el punto de entrada Main.
 internal class Program
 {
-    // El método Main es el que se ejecuta primero. Siempre.
-    // static void Main() es su firma clásica.
-    // "args" puede recibir argumentos desde la consola (como IDs de orden para probar).
     static void Main(string[] args)
     {
-        // --- 1. SIMULACIÓN DE DATOS DE UNA ORDEN ---
-        // Estas variables guardan información típica de una orden de Shopify o Amazon.
-        string idDeOrden = "ORD-12346-HLP"; // Tipo 'string' para texto y códigos.
-        string skuDelProducto = "PROD-123ABC"; // SKU = Stock Keeping Unit.
-        int cantidadOrdenada = 4; // Tipo 'int' para números enteros (cantidades).
-        bool ordenEstaPagada = false; // Tipo 'bool' para valores VERDADERO/FALSO (booleano).
-        decimal precioUnitario = 10.50m;
+        Console.WriteLine("=== MÓDULO 2: MANIPULACIÓN DE DATOS ===");
+        Console.WriteLine("");
 
-        // --- 2. "LOGGEAR" INFORMACIÓN EN CONSOLA ---
-        // Esto es lo que verás en tu terminal. Es vital para debuggear.
-        Console.WriteLine("=== PLUGIN DE OMS INICIADO ===");
-        Console.WriteLine(""); // Escribe una línea en blanco.
+        // --- 2. CREACIÓN DE UNA ORDEN (Instanciar objetos) ---
+        // "Creamos" una orden con sus ítems, simulando lo que recibirías de Shopify.
 
-        // Mostramos los datos que "recibimos".
-        Console.WriteLine($"Información de la Orden Recibida:");
-        Console.WriteLine($"ID: {idDeOrden}");
-        Console.WriteLine($"SKU: {skuDelProducto}");
-        Console.WriteLine($"Cantidad: {cantidadOrdenada}");
-        Console.WriteLine($"¿Está pagada?: {ordenEstaPagada}");
-        Console.WriteLine($"El precio unitario es: {precioUnitario}");
+        // Primero, creamos los ítems
+        var item1 = new ItemDeOrden
+        {
+            Sku = "PROD-789XYZ",
+            Cantidad = 2,
+            PrecioUnitario = 29.99m // Nota la 'm' para decimal
+        };
 
-        Console.WriteLine(""); // Línea en blanco again.
+        var item2 = new ItemDeOrden
+        {
+            Sku = "PROD-555ABC",
+            Cantidad = 1,
+            PrecioUnitario = 99.99m
+        };
 
-        // --- 3. PREPARARSE PARA UNA CONEXIÓN API (Visualización) ---
-        // Aquí INTRODUCIMOS el concepto del cliente HTTP, pero aún no lo usamos.
-        // Es como decir " tengo el teléfono listo para hacer una llamada".
-        HttpClient clienteParaApi = new HttpClient();
+        // Luego, creamos la orden y le asignamos los ítems
+        var miOrden = new Orden
+        {
+            Id = "ORD-12345-SHP",
+            Canal = "shopify",
+            EstaPagada = true,
+            Items = new List<ItemDeOrden> { item1, item2 } // Metemos los ítems en una Lista
+        };
 
-        // Simulamos que configuramos una dirección base típica de una API.
-        // Ej: La URL de tu OMS, o de Shopify, o de Amazon.
-        clienteParaApi.BaseAddress = new Uri("https://api.mi-oms.com/v1/");
+        // --- 3. ACCEDER A LOS DATOS ---
+        Console.WriteLine("> Orden creada:");
+        Console.WriteLine($"ID: {miOrden.Id}");
+        Console.WriteLine($"Canal: {miOrden.Canal}");
+        Console.WriteLine($"Total: ${miOrden.CalcularTotal()}");
+        Console.WriteLine($"Número de ítems: {miOrden.Items.Count}"); // .Count cuenta los elementos en la lista.
 
-        Console.WriteLine("> Cliente HTTP configurado.");
-        Console.WriteLine($"> Listo para conectar con: {clienteParaApi.BaseAddress}");
-        Console.WriteLine(""); 
+        Console.WriteLine("");
+        Console.WriteLine("> Ítems de la orden:");
+        // Recorremos la lista de ítems con un 'for'
+        for (int i = 0; i < miOrden.Items.Count; i++)
+        {
+            Console.WriteLine($"  Ítem {i + 1}: {miOrden.Items[i].Cantidad} x {miOrden.Items[i].Sku} (${miOrden.Items[i].PrecioUnitario} c/u)");
+        }
+
+        // --- 4. SERIALIZACIÓN JSON ---
+        // Esto es MAGIA. Convertimos nuestro objeto complejo 'miOrden' en un string JSON
+        // que cualquier API (GraphQL o REST) puede entender.
+        string jsonDeLaOrden = JsonConvert.SerializeObject(miOrden, Formatting.Indented);
+
+        Console.WriteLine("");
+        Console.WriteLine("> JSON preparado para enviar a la API:");
+        Console.WriteLine(jsonDeLaOrden);
+
+        // --- 5. SIMULACIÓN DE RESPUESTA DE LA API ---
+        // Often, las APIs devuelven un JSON con un ID confirmado o un status.
+        // Simulamos una respuesta típica.
+        var respuestaDeApi = new Dictionary<string, string>(); // Un Key/Value pair
+        respuestaDeApi["id"] = "12345";
+        respuestaDeApi["status"] = "success";
+        respuestaDeApi["message"] = "Orden recibida correctamente";
+
+        // Serializamos la respuesta también
+        string jsonDeRespuesta = JsonConvert.SerializeObject(respuestaDeApi, Formatting.Indented);
+        Console.WriteLine("");
+        Console.WriteLine("> Respuesta simulada de la API:");
+        Console.WriteLine(jsonDeRespuesta);
+
+        Console.WriteLine("");
         Console.WriteLine("=== EJECUCIÓN FINALIZADA ===");
-
-        // Pausa la consola hasta que presiones una tecla. Útil para ver el resultado.
         Console.ReadKey();
     }
 }
